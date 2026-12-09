@@ -13,7 +13,7 @@ export const CONTACT_LINKS: ContactLink[] = [
 	},
 	{
 		label: 'linkedin',
-		href: 'https://www.linkedin.com/in/kevin-bytebier-b2aa56362/',
+		href: 'https://www.linkedin.com/in/kevinbytebier/',
 		external: true,
 	},
 	{
