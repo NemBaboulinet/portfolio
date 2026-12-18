@@ -17,6 +17,11 @@ export const CONTACT_LINKS: ContactLink[] = [
 		external: true,
 	},
 	{
+		label: 'instagram',
+		href: 'https://www.instagram.com/grep.studio/',
+		external: true,
+	},
+	{
 		label: 'github',
 		href: 'https://github.com/NemBaboulinet',
 		external: true,

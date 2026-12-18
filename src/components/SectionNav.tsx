@@ -9,6 +9,12 @@ export type SectionNavItem = {
 	light?: boolean;
 };
 
+/** formes tapées spontanément => id réel de la section */
+const HASH_ALIASES: Record<string, string> = {
+	contact: 'contactMe',
+	gitHistory: 'gitHistoric',
+};
+
 type SectionNavProps = {
 	items: SectionNavItem[];
 	/** conteneur scrollable ; omis => le viewport */
@@ -53,6 +59,22 @@ export function SectionNav({
 		sections.forEach((section) => io.observe(section));
 		return () => io.disconnect();
 	}, [ids, scrollerRef]);
+
+	// lien direct vers une section : au chargement puis à chaque changement de hash
+	// (les sections n'existent pas encore quand le navigateur lit l'URL)
+	useEffect(() => {
+		const scrollToHash = () => {
+			const hash = window.location.hash.slice(1);
+			const id = HASH_ALIASES[hash] ?? hash;
+			if (!ids.includes(id)) return;
+			document
+				.getElementById(id)
+				?.scrollIntoView({ behavior: 'instant', block: 'start' });
+		};
+		scrollToHash();
+		window.addEventListener('hashchange', scrollToHash);
+		return () => window.removeEventListener('hashchange', scrollToHash);
+	}, [ids]);
 
 	const goToSection = (index: number) => {
 		const target = sectionsRef.current[index];

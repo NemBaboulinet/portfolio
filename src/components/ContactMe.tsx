@@ -107,7 +107,7 @@ export default function ContactMe() {
 						<TextField
 							name="description"
 							id="description"
-							placeholder="Decrivez votre projet, vos besoins ou une demande d'information?"
+							placeholder="Décrivez votre projet, vos besoins ou votre demande d'information…"
 							required
 							rows={3}
 						></TextField>

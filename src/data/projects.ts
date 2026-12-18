@@ -45,7 +45,7 @@ export const PROJECTS: Project[] = [
 			webm: '/projects/ark/video.webm',
 			poster: '/projects/ark/poster.jpg',
 			caption:
-				'Pilotage du serveur Ark via automatissation · secrets masqués',
+				'Pilotage du serveur Ark via automatisation · secrets masqués',
 		},
 		link: {
 			href: 'https://github.com/NemBaboulinet/ark-server',
